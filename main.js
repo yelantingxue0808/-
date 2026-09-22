@@ -71,6 +71,13 @@ vm.setGlobal('bocreateCanvas',createCanvas)
 
 
 function ths(){
+    // 自己需要解析的js代码  放在run文件夹  需要导出的代码进行导出
+    // 在lastDeal.js文件进行调用
+    //在主函数进行调用  main.js
+    // 主函数需要去导出你自己执行的js代码   这个js代码是你补环境的
+    // cofig/config文件中的url,hostname,origin,href,protocol,host等看需求更改
+    // tools.printLog.js文件中的filepath需要改成当前run/log.txt的绝对路径
+
     const codeTest=`${configCode}${log_code}${toolsCode}${envCode}${globadlThis}${globalInit}${userInit}${proxyObj};;${jscode}${asyncCode};console.table(myloglist);debugger;${last_deal}`
     const script = new VMScript(codeTest, "./debugJS.js")
     const result = vm.run(script);
